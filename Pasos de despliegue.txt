@@ -1,0 +1,26 @@
+Pasos para desplegar una aplicación:
+1.- Crear el repositorio en GitHub
+2.- Crear la carpeta a desplegar en la maquina local
+3.- Iniciar el repositorio local con git (git init)
+4.- Conectar el repositorio local con GitHub, (git remote add origin https://github.com...)
+5.- Comenzar el mapeo de los archivos principales (git add .):
+	. app
+	. deploy.sh
+	. docker-compose.yml
+	. Dockfile
+	. requeriments.txt
+6.- Guardar los cambios mediante commit
+7.- Subir los cambios a github con push
+->En la consola del servidor:
+1.- Primero debemos asegurarnos de que los servicios antiguos de docker no esten corriendo( docker-compose down -y), esto lo hacemos en la carpeta de despliegue antigua
+2.- Ahora eliminamos todos los contenedores antiguoas que pueden estar corriendo ( docker rm -f $(docker ps -aq) ), el paso 1 y 2 son para evitar cualquier tipo de problema con el nuevo proyecto
+3.- Ahora creamos la carpeta en el servidor con el mismo nombre en github 
+4.- clonamos la carpeta de github pero en la raiz (/home/ubuntu/) esto lo hacemos con clone (git clone https://github.com/.....)
+5.- Entramos a la carpeta clonada, y le damos permisos de ejecucion a "deploy.sh" (chmod +x)
+6.- Ejecutamos "deploy.sh" (./deploy.sh)
+Automatizacion de despliegue:
+1.- Creamos el directorio y el archivo ".github/workflows/deploy.yml" nos aseguraremos que la rama y el directorio esten bien configurados.
+2.- En github configurar los secretos, la ip publica que la encuentras en AWS y la ssh key, que la podremos obtener mediante la consola ( cat ~/.ssh/github_deploy_key ) 
+3.- Realizar un cambio y actualizar el repositorio con git add, commit, y push; de forma automatica, se deberia realizar el cambio en el servidor.
+
+// Con esto tambien logramos separar el area de trabajo con la administracion del servidor, es mucho mas comodo y a mi parecer mas rapido.  
